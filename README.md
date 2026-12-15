@@ -1,28 +1,29 @@
-# 基于SpringBoot+Vue3的酒吧管理系统
+# 基于SpringBoot+Vue的酒吧管理系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![TailwindCSS](https://img.shields.io/badge/-TailwindCSS-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) 
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-这是一套完整的酒吧管理系统，采用前后端分离架构开发，包含客户端和管理后台两个界面。客户端提供酒水菜单浏览、卡座在线预约、个人中心等功能；管理后台提供营收态势感知仪表盘、库存管理、订单管理、高净值客群管理、用户管理、卡座预订管理等功能模块，适合作为毕业设计或课程设计参考项目。
+本系统是一款面向现代酒吧经营者与消费顾客的综合数字化酒吧管理平台，针对传统酒吧高峰期点单易漏单、卡座预订排位混乱、酒水库存盘点滞后以及会员客群难维系等痛点，将酒水点单、卡座预约、库存预警、会员档案与营收分析整合于统一平台，构建“在线选座—扫码点单—库存扣减—订单核销—态势分析”的酒吧运营闭环。
 
-## 功能模块
+系统采用 SpringBoot + Vue3 前后端分离架构，后端基于 Spring Data JPA 与 MySQL 持久化数据，前端结合 Pinia、Tailwind CSS 与 ECharts 实现客户端与管理端隔离；内置座位区域预约流转、低库存预警联动、会员存酒记录及营收态势感知看板，适合作为毕业设计、课程设计与娱乐餐饮信息化实践参考。
 
-- **首页展示**：酒吧品牌宣传页面，展示酒吧特色与服务
-- **酒水菜单**：按分类浏览酒水，支持搜索和购物车下单
-- **卡座预约**：在线选择卡座/散台/VIP区/吧台，填写预约信息
-- **个人中心**：查看个人信息、会员等级、积分、存酒记录和预约历史
-- **态势感知仪表盘**：实时监控营收、客流、订单、库存预警等数据，含图表可视化
-- **库存管理（液态资产）**：酒水库存的入库、出库、成本管理
-- **订单管理**：订单流水查询、状态管理、结账操作
-- **高净值客群管理**：客户档案、消费记录、会员等级管理
-- **用户管理**：系统用户的增删改查与角色分配
-- **卡座预订管理**：预约审核、确认与取消
+## 主要功能模块
+
+- **双端路由隔离与认证**：采用前后端分离路由体系隔离客户端与管理后台视图，支持顾客、员工及管理员账号登录鉴权与系统设置
+- **品牌首页与酒水菜单点单**：客户端首页展示酒吧环境与特色服务，支持顾客按分类检索酒水小吃并直接加入购物车完成在线点单
+- **卡座与散台在线预约**：提供散台、卡座、吧台及 VIP 区等多类座位实时可视化选座与预约服务，后台可统一审核并调配座位
+- **客户个人中心与存酒管理**：顾客可在个人中心查看自身会员等级、消费积分、历史预约记录以及门店存酒明细，增强会员粘性
+- **营收态势感知仪表盘**：管理端基于 ECharts 实时统计并可视化展示当月总营收、订单流水、客流趋势及场地库存预警状态
+- **酒水库存与低库存预警**：支持对酒水及耗材执行入库、出库与分类台账维护，系统自动监测剩余库存并触发低库存补货预警
+- **消费订单全周期处理**：管理员可在后台查看每笔订单的酒水消费明细，执行订单状态流转、结账核销及异常订单处置操作
+- **高净值客群与会员运营**：后台客群管理模块集中维护客户档案、消费频次及会员等级数据，辅助酒吧开展精准营销与老客维系
+- **菜单上下架与员工账号管理**：支持管理员动态维护酒水菜品单价与上下架状态，并统筹管理后台操作人员账号与权限配置
 
 ## 技术架构
 
-- **后端**：Spring Boot 2.7.18 + Spring Data JPA + Lombok + Validation
-- **前端**：Vue 3.5 + Vite 7 + TailwindCSS 3.4 + ECharts 6 + Pinia + Lucide Icons
+- **后端**：Spring Boot 2.7.18 + Spring Data JPA + Validation + Lombok
+- **前端**：Vue 3 + Vue Router + Pinia + Tailwind CSS + ECharts + Vite
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -44,13 +45,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/barpro/08-%E5%BA%93%E5%AD%98%E7%AE%A1%E7%90%86.png" alt="08-库存管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/barpro/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/barpro/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/barpro/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/barpro/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
